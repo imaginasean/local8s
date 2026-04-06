@@ -1,0 +1,8 @@
+services:
+  local8s:
+    build: .
+    ports:
+      - "8282:8282"
+    restart: unless-stopped
+    environment:
+      - PORT=8282

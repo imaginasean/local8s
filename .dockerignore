@@ -1,0 +1,8 @@
+node_modules
+.venv
+bin/voices
+dist
+.env
+.DS_Store
+.git
+.cursor

@@ -12,6 +12,7 @@ export default function App() {
 	const playback = usePlaybackState()
 	const weather = useWeather()
 	const hasStartedAudio = useRef(false)
+	const hasAutoStarted = useRef(false)
 	const lastScreenVo = useRef<string | null>(null)
 
 	const getSegmentDuration = (screenId: ScreenId, weatherData: any) => {
@@ -141,6 +142,15 @@ export default function App() {
 			playback.start(screens)
 		})
 	}
+
+	useEffect(() => {
+		const params = new URLSearchParams(window.location.search)
+		if (params.get('autoplay') === '1' && !hasAutoStarted.current) {
+			hasAutoStarted.current = true
+			handleStart()
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [])
 
 	const showIdleOverlay =
 		playback.phase === 'idle' ||
