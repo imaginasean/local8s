@@ -1,4 +1,5 @@
 import { config } from "../config.js";
+import { isDaytimeAtLocation } from "../lib/isDaytimeAtLocation.js";
 import type { NormalizedWeather, CurrentConditions, ForecastPeriod, ExtendedDay, Wind } from "./weatherTypes.js";
 
 function mToMi(m: number | null): number | null {
@@ -197,9 +198,14 @@ export async function aggregateWeather(lat: number, lon: number): Promise<Normal
     gustMph
   };
 
+  // Icon day/night must follow "now" at the grid point, not obs.timestamp. NWS "latest"
+  // observations can carry an older issuance time; using that made Clear show the moon at noon.
+  const isDaytime = isDaytimeAtLocation(lat, lon, new Date());
+
   const current: CurrentConditions = {
     tempF: cToF(obs.temperature?.value),
     conditionShort: obs.textDescription || "Fair",
+    isDaytime,
     metroLabel,
     wind,
     humidityPct: obs.relativeHumidity?.value ? Math.round(obs.relativeHumidity.value) : null,

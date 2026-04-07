@@ -35,7 +35,11 @@ export function CurrentConditionsScreen({
             </div>
             <div className="screen-current__condition">{c.conditionShort}</div>
             <div className="screen-current__icon-wrap">
-              <WeatherIconPanel conditionLabel={c.conditionShort} iconType="current" />
+              <WeatherIconPanel
+                conditionLabel={c.conditionShort}
+                iconType="current"
+                isDaytime={c.isDaytime}
+              />
             </div>
             <div className="screen-current__wind">{wind}</div>
           </div>

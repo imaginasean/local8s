@@ -17,10 +17,20 @@ for (const [path, url] of Object.entries(efIcons)) {
   efMap[getBaseName(path)] = url;
 }
 
-export function getIconUrl(condition: string, type: 'current' | 'extended'): string | null {
+export type GetIconUrlOptions = {
+  /** When set for current conditions, selects day sky assets (e.g. Sunny vs Clear). */
+  isDaytime?: boolean;
+};
+
+export function getIconUrl(
+  condition: string,
+  type: 'current' | 'extended',
+  options?: GetIconUrlOptions,
+): string | null {
   const map = type === 'current' ? ccMap : efMap;
   
   const lower = condition.toLowerCase();
+  const daySky = type === 'current' && options?.isDaytime === true;
   
   if (lower.includes('thunder') || lower.includes('t-storm')) {
     if (lower.includes('snow')) return map['ThunderSnow'] || map['Heavy-Snow'] || null;
@@ -70,6 +80,11 @@ export function getIconUrl(condition: string, type: 'current' | 'extended'): str
   }
   
   if (lower.includes('clear')) {
+    if (daySky) {
+      if (lower.includes('partly')) return map['Partly-Cloudy'] || null;
+      if (lower.includes('mostly')) return map['Mostly-Cloudy'] || null;
+      return map['Sunny'] || null;
+    }
     if (lower.includes('partly')) return map['Partly-Clear'] || map['Partly-Cloudy'] || null;
     if (lower.includes('mostly')) return map['Mostly-Clear'] || map['Mostly-Cloudy'] || null;
     return map['Clear'] || null;

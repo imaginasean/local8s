@@ -4,10 +4,16 @@ type Props = {
   /** Short condition for accessible / dev context */
   conditionLabel: string;
   iconType: "current" | "extended";
+  /** Current conditions only: selects day vs night sky icons when combined with iconType "current". */
+  isDaytime?: boolean;
 };
 
-export function WeatherIconPanel({ conditionLabel, iconType }: Props) {
-  const iconUrl = getIconUrl(conditionLabel, iconType);
+export function WeatherIconPanel({ conditionLabel, iconType, isDaytime }: Props) {
+  const iconUrl = getIconUrl(
+    conditionLabel,
+    iconType,
+    iconType === "current" ? { isDaytime } : undefined,
+  );
 
   return (
     <div className="weather-icon-panel" title={conditionLabel} aria-hidden>

@@ -9,6 +9,8 @@ export type Wind = {
 export type CurrentConditions = {
   tempF: number | null;
   conditionShort: string;
+  /** True when sun is up at the observation location/time; used for sky icons (e.g. Sunny vs Clear). */
+  isDaytime: boolean;
   metroLabel: string;
   wind: Wind;
   humidityPct: number | null;

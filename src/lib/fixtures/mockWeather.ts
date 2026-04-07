@@ -8,6 +8,7 @@ export const MOCK_WEATHER: NormalizedWeather = {
   current: {
     tempF: 61,
     conditionShort: "Partly Cloudy",
+    isDaytime: true,
     metroLabel: "Columbus Metro Area",
     wind: { speedMph: 12, direction: "SW", gustMph: 22 },
     humidityPct: 58,
