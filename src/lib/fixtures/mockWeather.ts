@@ -1,10 +1,12 @@
 import type { NormalizedWeather } from "@/types/weather";
-import { RADAR_LOOP_KILN_GIF } from "@/lib/radar";
+import { radarLoopUrlForStation } from "@/lib/radar";
 
 /** Dev fixture: central Ohio–style fake data for static UI work. */
 export const MOCK_WEATHER: NormalizedWeather = {
   fetchedAt: new Date().toISOString(),
-  radarLoopUrl: RADAR_LOOP_KILN_GIF,
+  radarLoopUrl: radarLoopUrlForStation("KILN"),
+  radarStationId: "KILN",
+  radarLabel: "COLUMBUS, OH",
   current: {
     tempF: 61,
     conditionShort: "Partly Cloudy",

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { BroadcastFrame } from "@/components/BroadcastFrame";
 import { RetroPanel } from "@/components/RetroPanel";
-import { RADAR_LOOP_KILN_GIF } from "@/lib/radar";
+import { RADAR_LOOP_FALLBACK_GIF } from "@/lib/radar";
 import type { ScreenProps } from "@/screens/types";
 
 export function RadarScreen({
@@ -9,14 +9,15 @@ export function RadarScreen({
   segmentKey,
   weather,
 }: ScreenProps) {
-  const src = weather.radarLoopUrl ?? RADAR_LOOP_KILN_GIF;
+  const src = weather.radarLoopUrl ?? RADAR_LOOP_FALLBACK_GIF;
+  const footerLabel = weather.radarLabel?.trim() || "REGIONAL";
   const [failed, setFailed] = useState(false);
 
   return (
     <BroadcastFrame
       title="Regional Radar"
       footerMessageA="REGIONAL RADAR"
-      footerMessageB="CENTRAL OHIO"
+      footerMessageB={footerLabel}
       segmentDurationMs={segmentDurationMs}
       segmentKey={segmentKey}
     >

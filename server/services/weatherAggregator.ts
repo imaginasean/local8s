@@ -98,6 +98,14 @@ export async function aggregateWeather(lat: number, lon: number): Promise<Normal
   const state = p.relativeLocation?.properties?.state;
   const metroLabel = city && state ? `${city} Area` : config.fallbackMetroLabel;
 
+  const radarStationId: string | null = typeof p.radarStation === "string" && p.radarStation.length > 0
+    ? p.radarStation
+    : null;
+  const radarLoopUrl = radarStationId
+    ? `https://radar.weather.gov/ridge/standard/${radarStationId}_loop.gif`
+    : config.radarLoopUrl;
+  const radarLabel = (city && state ? `${city}, ${state}` : config.fallbackMetroLabel).toUpperCase();
+
   const [forecast, stationsList, alertsRes] = await Promise.all([
     fetchJson(p.forecast),
     fetchJson(p.observationStations),
@@ -269,7 +277,9 @@ export async function aggregateWeather(lat: number, lon: number): Promise<Normal
 
   return {
     fetchedAt: new Date().toISOString(),
-    radarLoopUrl: config.radarLoopUrl,
+    radarLoopUrl,
+    radarStationId,
+    radarLabel,
     current,
     periods,
     extended,

@@ -40,10 +40,29 @@ export type ExtendedDay = {
   highF: number | null;
 };
 
+export type Alert = {
+  event: string;
+  headline: string;
+  description: string;
+};
+
+export type RegionalObservation = {
+  stationName: string;
+  tempF: number | null;
+  conditionShort: string;
+  wind: Wind;
+};
+
 export type NormalizedWeather = {
   fetchedAt: string;
   radarLoopUrl: string | null;
+  /** NWS radar station ID (e.g. "KILN", "KDIX") for the displayed forecast location. */
+  radarStationId: string | null;
+  /** Human-readable label for the radar coverage area (e.g. "COLUMBUS, OH"). */
+  radarLabel: string;
   current: CurrentConditions;
   periods: ForecastPeriod[];
   extended: ExtendedDay[];
+  alerts: Alert[];
+  regional: RegionalObservation[];
 };
